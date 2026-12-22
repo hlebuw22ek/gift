@@ -137,7 +137,6 @@ const openBtn = document.getElementById("openChestBtn");
 const modal = document.getElementById("videoModal");
 const video = document.getElementById("wishVideo");
 const closeBtn = document.getElementById("closeModalBtn");
-const distPill = document.getElementById("distPill");
 
 let yaw = 0;
 let chestOpened = false;
@@ -191,7 +190,6 @@ function animate() {
   }
 
   const dist = Math.hypot(camera.position.x, camera.position.z - chestZ);
-  distPill.textContent = `До сундука: ${Math.max(0, dist - 1.2).toFixed(1)} м`;
   openBtn.classList.toggle("show", dist < 3.6 && !modal.classList.contains("show"));
 
   renderer.render(scene, camera);
