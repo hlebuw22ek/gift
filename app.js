@@ -171,6 +171,8 @@ joy.addEventListener("pointercancel", resetJoy);
 const openBtn = document.getElementById("openChestBtn");
 const modal = document.getElementById("videoModal");
 const video = document.getElementById("wishVideo");
+video.src = CONFIG.videoUrl;
+video.load();
 const closeBtn = document.getElementById("closeModalBtn");
 
 let yaw = 0;
@@ -181,7 +183,6 @@ openBtn.addEventListener("click", async () => {
   chestOpened = true;
   joy.style.display = "none";
   openBtn.classList.remove("show");
-  video.src = CONFIG.videoUrl;
   modal.classList.add("show");
   try { await video.play(); } catch (_) {}
 });
