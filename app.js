@@ -7,7 +7,19 @@ const CONFIG = {
   moveSpeed: 5.2,
   invertX: false,
   invertY: false,
-  videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+  videoUrl: "./assets/chest.mp4",
+  photos: {
+    left: [
+      "./assets/left-1.jpg",
+      "./assets/left-2.jpg",
+      "./assets/left-3.jpg"
+    ],
+    right: [
+      "./assets/right-1.jpg",
+      "./assets/right-2.jpg",
+      "./assets/right-3.jpg"
+    ]
+  }
 };
 
 const container = document.getElementById("scene");
@@ -42,6 +54,29 @@ leftWall.position.set(-CONFIG.corridorWidth / 2, 2.1, 0);
 const rightWall = leftWall.clone();
 rightWall.position.x = CONFIG.corridorWidth / 2;
 scene.add(leftWall, rightWall);
+
+const textureLoader = new THREE.TextureLoader();
+const frameGeo = new THREE.PlaneGeometry(2.5, 1.7);
+
+function addWallPhotos(sideUrls, sideSign) {
+  const zStart = CONFIG.corridorLength / 2 - 6;
+  const zStep = (CONFIG.corridorLength - 12) / Math.max(sideUrls.length - 1, 1);
+
+  sideUrls.forEach((url, index) => {
+    const tex = textureLoader.load(url);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshBasicMaterial({ map: tex });
+    const mesh = new THREE.Mesh(frameGeo, mat);
+    const z = zStart - index * zStep;
+    const x = sideSign * (CONFIG.corridorWidth / 2 - 0.25);
+    mesh.position.set(x, 2.0, z);
+    mesh.rotation.y = sideSign < 0 ? Math.PI / 2 : -Math.PI / 2;
+    scene.add(mesh);
+  });
+}
+
+addWallPhotos(CONFIG.photos.left, -1);
+addWallPhotos(CONFIG.photos.right, 1);
 
 const flames = [];
 const cakeGeo = new THREE.CylinderGeometry(0.55, 0.6, 0.45, 20);
