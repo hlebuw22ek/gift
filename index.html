@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title>Коридор поздравлений</title>
+		<style>
+			* { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+			html, body {
+			margin: 0;
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
+			background: #0d0b1a;
+			font-family: system-ui, -apple-system, sans-serif;
+			color: #fff;
+			touch-action: none;
+			}
+			#scene { position: fixed; inset: 0; }
+			.hud {
+			position: fixed;
+			top: 14px;
+			left: 14px;
+			right: 14px;
+			display: flex;
+			justify-content: space-between;
+			gap: 10px;
+			pointer-events: none;
+			z-index: 5;
+			}
+			.pill {
+			background: rgba(20, 17, 40, 0.72);
+			border: 1px solid rgba(255, 255, 255, 0.16);
+			backdrop-filter: blur(8px);
+			padding: 8px 12px;
+			border-radius: 999px;
+			font-size: 13px;
+			}
+			.joy-wrap {
+			position: fixed;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%, -50%);
+			width: 136px;
+			height: 136px;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.12);
+			border: 2px solid rgba(255, 255, 255, 0.28);
+			z-index: 6;
+			touch-action: none;
+			}
+			.joy-knob {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			width: 56px;
+			height: 56px;
+			margin: -28px 0 0 -28px;
+			border-radius: 50%;
+			background: radial-gradient(circle at 30% 30%, #ff9ebb, #ff5c8a);
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+			transform: translate(0px, 0px);
+			}
+			.cta {
+			position: fixed;
+			left: 50%;
+			bottom: 28px;
+			transform: translateX(-50%);
+			padding: 14px 22px;
+			border: 0;
+			border-radius: 16px;
+			background: linear-gradient(135deg, #ffd166, #ff9f1c);
+			color: #191326;
+			font-weight: 800;
+			font-size: 16px;
+			z-index: 8;
+			display: none;
+			box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+			}
+			.cta.show { display: block; }
+			.modal {
+			position: fixed;
+			inset: 0;
+			background: rgba(9, 7, 18, 0.92);
+			display: none;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 18px;
+			gap: 14px;
+			z-index: 20;
+			}
+			.modal.show { display: flex; }
+			video {
+			width: 100%;
+			max-width: 440px;
+			max-height: 72dvh;
+			border-radius: 18px;
+			background: #000;
+			}
+			.close-btn {
+			padding: 10px 18px;
+			border-radius: 12px;
+			border: 1px solid rgba(255, 255, 255, 0.25);
+			background: rgba(255, 255, 255, 0.12);
+			color: #fff;
+			font-size: 15px;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="scene"></div>
+
+		<div class="hud">
+			<div class="pill" id="distPill">До сундука: — м</div>
+			<div class="pill">Джойстик: идти / поворот</div>
+		</div>
+
+		<div class="joy-wrap" id="joy">
+			<div class="joy-knob" id="knob"></div>
+		</div>
+
+		<button class="cta" id="openChestBtn" type="button">Открыть сундук</button>
+
+		<div class="modal" id="videoModal">
+			<video id="wishVideo" playsinline="" controls="" preload="metadata"></video>
+			<button class="close-btn" id="closeModalBtn" type="button">Закрыть</button>
+		</div>
+
+		<script type="module" src="./app.js"></script>
+	</body>
+</html>
